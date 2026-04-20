@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alquiler · Inmobiliaria ADL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">Inmobiliaria <span>ADL</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="propiedades_venta.html">En venta</a></li>
+      <li><a href="propiedades_alquiler.html" class="active">Alquiler</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <h1>Propiedades en alquiler</h1>
+    <p>Descubre nuestra selección de propiedades disponibles para arrendar.</p>
+  </div>
+
+  <section class="seccion">
+    <div class="cards-grid" id="grid-alquiler"></div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Inmobiliaria ADL · Todos los derechos reservados</p>
+  </footer>
+
+  <script src="assets/scripts/propiedades.js"></script>
+  <script>
+    function renderCards(arreglo, contenedorId) {
+      const contenedor = document.getElementById(contenedorId);
+      contenedor.innerHTML = arreglo.map(p => `
+        <div class="card">
+          <div class="card-img-wrapper">
+            <img src="${p.src}" alt="${p.nombre}" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-titulo">${p.nombre}</h3>
+            <p class="card-desc">${p.descripcion}</p>
+            <p class="card-ubicacion">📍 ${p.ubicacion}</p>
+            <p class="card-info">🛏 ${p.habitaciones} Habitaciones &nbsp;|&nbsp; 🚿 ${p.banos} Baños</p>
+            <p class="card-precio">$ ${p.costo.toLocaleString('es-CL')}</p>
+            <div class="card-politicas">
+              ${p.smoke
+                ? `<span class="politica permitido">🚬 Permitido fumar</span>`
+                : `<span class="politica prohibido">🚫 No se permite fumar</span>`
+              }
+              ${p.pets
+                ? `<span class="politica permitido">🐾 Mascotas permitidas</span>`
+                : `<span class="politica prohibido">🚫 No se permiten mascotas</span>`
+              }
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderCards(propiedades_alquiler, 'grid-alquiler');
+  </script>
+</body>
+</html>

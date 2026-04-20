@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inmobiliaria ADL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">Inmobiliaria <span>ADL</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="propiedades_venta.html">En venta</a></li>
+      <li><a href="propiedades_alquiler.html">Alquiler</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Encuentra tu nueva propiedad.</h1>
+      <p>Las mejores propiedades en venta y alquiler, en un solo lugar.</p>
+    </div>
+  </header>
+
+  <!-- PROPIEDADES EN VENTA -->
+  <section class="seccion">
+    <div class="seccion-header">
+      <h2>Propiedades en venta</h2>
+    </div>
+    <div class="cards-grid" id="grid-venta"></div>
+    <div class="btn-wrapper">
+      <a href="propiedades_venta.html" class="btn-ver-mas">Ver todas las propiedades en venta</a>
+    </div>
+  </section>
+
+  <!-- PROPIEDADES EN ALQUILER -->
+  <section class="seccion seccion-alt">
+    <div class="seccion-header">
+      <h2>Propiedades en alquiler</h2>
+    </div>
+    <div class="cards-grid" id="grid-alquiler"></div>
+    <div class="btn-wrapper">
+      <a href="propiedades_alquiler.html" class="btn-ver-mas">Ver todas las propiedades en alquiler</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Inmobiliaria ADL · Todos los derechos reservados</p>
+  </footer>
+
+  <script src="assets/scripts/propiedades.js"></script>
+  <script>
+    function renderCards(arreglo, contenedorId, limite) {
+      const contenedor = document.getElementById(contenedorId);
+      const lista = limite ? arreglo.slice(0, limite) : arreglo;
+
+      contenedor.innerHTML = lista.map(p => `
+        <div class="card">
+          <div class="card-img-wrapper">
+            <img src="${p.src}" alt="${p.nombre}" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-titulo">${p.nombre}</h3>
+            <p class="card-desc">${p.descripcion}</p>
+            <p class="card-ubicacion">📍 ${p.ubicacion}</p>
+            <p class="card-info">🛏 ${p.habitaciones} Habitaciones &nbsp;|&nbsp; 🚿 ${p.banos} Baños</p>
+            <p class="card-precio">$ ${p.costo.toLocaleString('es-CL')}</p>
+            <div class="card-politicas">
+              ${p.smoke
+                ? `<span class="politica permitido">🚬 Permitido fumar</span>`
+                : `<span class="politica prohibido">🚫 No se permite fumar</span>`
+              }
+              ${p.pets
+                ? `<span class="politica permitido">🐾 Mascotas permitidas</span>`
+                : `<span class="politica prohibido">🚫 No se permiten mascotas</span>`
+              }
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderCards(propiedades_venta, 'grid-venta', 3);
+    renderCards(propiedades_alquiler, 'grid-alquiler', 3);
+  </script>
+</body>
+</html>
